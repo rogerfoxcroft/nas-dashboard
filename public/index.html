@@ -76,17 +76,16 @@
           <div class="app-name">Jackett</div>
           <div class="app-meta">Aggregate indexers for Sonarr and Radarr.</div>
         </a>
-        <a class="app-card" data-name="Sportarr">
-          <div class="app-icon sportarr" aria-hidden="true">
+        <a class="app-card" data-name="autobrr">
+          <div class="app-icon autobrr" aria-hidden="true">
             <svg viewBox="0 0 100 100" role="presentation">
-              <path d="M34 20H66V53Q66 68 50 72Q34 68 34 53Z" />
-              <path d="M34 36Q18 36 18 50Q18 62 34 58" />
-              <path d="M66 36Q82 36 82 50Q82 62 66 58" />
-              <path d="M50 72V80M34 80H66" />
+              <circle cx="28" cy="72" r="8" />
+              <path d="M22 46Q54 46 54 78" />
+              <path d="M22 22Q78 22 78 78" />
             </svg>
           </div>
-          <div class="app-name">Sportarr</div>
-          <div class="app-meta">Automate sports content downloads.</div>
+          <div class="app-name">autobrr</div>
+          <div class="app-meta">Grab torrents from RSS feeds into Transmission.</div>
         </a>
       </section>
     </main>
@@ -109,13 +108,10 @@
             return;
           }
           const url = `${protocol}//${hostname}:${port}${path}`;
-          const openInNewTab = Boolean(appConfig?.openInNewTab);
-          const appLink = openInNewTab ? url : `app.html?app=${encodeURIComponent(appName)}`;
-          card.setAttribute('href', appLink);
-          if (openInNewTab) {
-            card.setAttribute('target', '_blank');
-            card.setAttribute('rel', 'noopener');
-          }
+          const tabName = `nas-${appName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+          card.setAttribute('href', url);
+          card.setAttribute('target', tabName);
+          card.setAttribute('rel', 'noopener');
           card.setAttribute('title', `Open ${appName} (${url})`);
         });
         document.getElementById('year').textContent = new Date().getFullYear();
