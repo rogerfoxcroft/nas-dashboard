@@ -91,7 +91,8 @@ header p {
 
 .app-icon.sonarr svg path,
 .app-icon.radarr svg path,
-.app-icon.autobrr svg path {
+.app-icon.autobrr svg path,
+.app-icon.guest-wifi svg path {
   fill: none;
   stroke: currentColor;
   stroke-width: 8;
@@ -153,6 +154,15 @@ header p {
 }
 
 .app-icon.autobrr svg circle {
+  fill: currentColor;
+}
+
+.app-icon.guest-wifi {
+  background: radial-gradient(circle at top left, rgba(167, 139, 250, 0.4), rgba(139, 92, 246, 0.15));
+  color: #a78bfa;
+}
+
+.app-icon.guest-wifi svg circle {
   fill: currentColor;
 }
 

@@ -6,4 +6,5 @@ window.NAS_APPS = [
   { name: 'Sonarr', port: '8989' },
   { name: 'Jackett', port: '9117' },
   { name: 'autobrr', port: '7474' },
+  { name: 'Guest Wi-Fi', port: '8088' },
 ];
