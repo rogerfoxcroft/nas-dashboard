@@ -7,4 +7,5 @@ window.NAS_APPS = [
   { name: 'Jackett', port: '9117' },
   { name: 'autobrr', port: '7474' },
   { name: 'Guest Wi-Fi', port: '8088' },
+  { name: 'Torrent Reaper', port: '8089' },
 ];

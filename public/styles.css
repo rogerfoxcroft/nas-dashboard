@@ -92,7 +92,8 @@ header p {
 .app-icon.sonarr svg path,
 .app-icon.radarr svg path,
 .app-icon.autobrr svg path,
-.app-icon.guest-wifi svg path {
+.app-icon.guest-wifi svg path,
+.app-icon.torrent-reaper svg path {
   fill: none;
   stroke: currentColor;
   stroke-width: 8;
@@ -164,6 +165,17 @@ header p {
 
 .app-icon.guest-wifi svg circle {
   fill: currentColor;
+}
+
+.app-icon.torrent-reaper {
+  background: radial-gradient(circle at top left, rgba(251, 113, 133, 0.4), rgba(225, 29, 72, 0.15));
+  color: #fb7185;
+}
+
+.app-icon.torrent-reaper svg circle {
+  fill: rgba(251, 113, 133, 0.18);
+  stroke: currentColor;
+  stroke-width: 8;
 }
 
 .app-icon.dsm svg rect {
