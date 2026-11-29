@@ -110,6 +110,16 @@
           <div class="app-name">Torrent Reaper</div>
           <div class="app-meta">Seeding obligations and automatic clean-up.</div>
         </a>
+        <a class="app-card" data-name="TorrentDay">
+          <div class="app-icon torrentday" aria-hidden="true">
+            <svg viewBox="0 0 100 100" role="presentation">
+              <circle cx="50" cy="50" r="16" />
+              <path d="M50 14V24M50 76V86M14 50H24M76 50H86M25 25L32 32M68 68L75 75M25 75L32 68M68 32L75 25" />
+            </svg>
+          </div>
+          <div class="app-name">TorrentDay</div>
+          <div class="app-meta">Private tracker: ratio, bonus points and requests.</div>
+        </a>
       </section>
     </main>
     <footer>
@@ -127,10 +137,11 @@
           const appConfig = appMap.get(appName.toLowerCase());
           const port = appConfig?.port;
           const path = appConfig?.path || '';
-          if (!port) {
+          // External sites set a full `url`; NAS services set a `port` on this host.
+          const url = appConfig?.url || (port ? `${protocol}//${hostname}:${port}${path}` : null);
+          if (!url) {
             return;
           }
-          const url = `${protocol}//${hostname}:${port}${path}`;
           const tabName = `nas-${appName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
           card.setAttribute('href', url);
           card.setAttribute('target', tabName);

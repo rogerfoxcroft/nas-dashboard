@@ -8,4 +8,5 @@ window.NAS_APPS = [
   { name: 'autobrr', port: '7474' },
   { name: 'Guest Wi-Fi', port: '8088' },
   { name: 'Torrent Reaper', port: '8089' },
+  { name: 'TorrentDay', url: 'https://www.torrentday.com/' },
 ];
